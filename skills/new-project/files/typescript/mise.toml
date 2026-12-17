@@ -1,0 +1,11 @@
+# Tool versions for local development and CI. Run `mise install` once after cloning.
+
+[tools]
+# Keep the major version equal to `engines.node` in package.json, which Vercel deploys with.
+node = "26.15.0"
+
+[settings]
+# pnpm's version comes from `packageManager` in package.json. pnpm 10 and newer switch themselves
+# to that version. Vercel picks its pnpm from the lockfile, and that pnpm then switches too.
+# `engines.pnpm` in package.json fails the install for a pnpm that does not switch.
+idiomatic_version_file_enable_tools = ["pnpm"]

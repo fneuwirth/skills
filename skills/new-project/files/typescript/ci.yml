@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Installs the Node and pnpm versions that mise.toml and package.json pin.
+      - uses: jdx/mise-action@v5
+      - id: pnpm-store
+        run: echo "path=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ${{ steps.pnpm-store.outputs.path }}
+          key: pnpm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: pnpm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      # CI has no values for the environment and throws the build away, so this build skips the
+      # check in vite.config.ts. Vercel runs the check with the real values when it deploys.
+      - run: pnpm build
+        env:
+          SKIP_ENV_VALIDATION: "true"
+      # The build regenerates src/routeTree.gen.ts. A difference means the committed file is stale:
+      # run `pnpm build` or `pnpm dev` and commit it.
+      - run: git diff --exit-code src/routeTree.gen.ts

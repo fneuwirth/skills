@@ -1,0 +1,7 @@
+allowBuilds:
+  lightningcss: true
+# `pnpm install` fails when Node does not match `engines.node` in package.json, which is the
+# version Vercel deploys with. Without this a mismatch is only a warning.
+engineStrict: true
+packages:
+  - .

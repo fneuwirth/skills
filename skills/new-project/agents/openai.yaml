@@ -1,0 +1,5 @@
+interface:
+  display_name: "New Project"
+  short_description: "Sets up a new repo with the strict default setup"
+policy:
+  allow_implicit_invocation: false

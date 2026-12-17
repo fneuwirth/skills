@@ -7,6 +7,7 @@ How to change the skills in this repo.
 Each skill is a folder in `skills/` with the name of the skill.
 It holds a `SKILL.md` with `name` and `description` in the frontmatter, and an `agents/openai.yaml` with a `display_name` and a `short_description` under `interface`.
 Files the skill copies or reads on demand sit in the same folder.
+Files a skill copies into other repos as they are go under `files/` in that folder. The formatter skips them, because they follow the config of the repo they land in.
 A skill that only the user can start has `disable-model-invocation: true` in `SKILL.md` and `allow_implicit_invocation: false` under `policy` in `agents/openai.yaml`.
 
 List every skill once in `README.md`, in one of two tables under "Skills":
@@ -16,7 +17,6 @@ List every skill once in `README.md`, in one of two tables under "Skills":
 
 The first column holds the skill name in backticks.
 When a skill names another skill, add a list below the tables that starts with the sentence "Some skills call others." and has one bullet per skill, in the form "`a` uses `b` and `c`.".
-Replace the "No skills yet" line with the tables when the first skill lands.
 
 ## Before You Write
 
@@ -54,7 +54,7 @@ It checks the format, the house rules and `scripts/check-skills.mjs`, which fail
 - a skill has no description or no `agents/openai.yaml`
 - an `agents/openai.yaml` has no `display_name` or no `short_description`
 - `disable-model-invocation` in the skill and `allow_implicit_invocation` in `agents/openai.yaml` disagree
-- a skill, its `agents/openai.yaml`, `README.md` or this file names a skill that doesn't exist. Every hyphenated name in backticks counts as a skill, unless it's listed in `notSkills` in the script
+- a skill, its `agents/openai.yaml`, `README.md` or this file names a skill that doesn't exist. Every hyphenated name in backticks counts as a skill, unless the script lists it in `externalSkills` (a skill from another repo) or in `notSkills`
 - the tables in `README.md` don't list every skill in `skills/` exactly once
 - the skill uses list in `README.md` doesn't match the skills named in each `SKILL.md`
 
