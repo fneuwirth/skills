@@ -1,0 +1,19 @@
+{
+  "name": "@fneuwirth/skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "pnpm run format:check && pnpm run lint && pnpm run check:skills && pnpm run test",
+    "check:skills": "node scripts/check-skills.mjs",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "markdownlint-cli2",
+    "test": "node --test scripts/check-skills.test.mjs"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.24.2",
+    "oxfmt": "0.83.0",
+    "yaml": "2.9.1"
+  },
+  "packageManager": "pnpm@12.29.0"
+}
