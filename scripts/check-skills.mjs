@@ -10,6 +10,9 @@ const errors = [];
 // Hyphenated names in backticks that are not skills.
 const notSkills = ["disable-model-invocation"];
 
+// Skills from other repos that a skill here may name. The README says where to get them.
+const externalSkills = ["grill-me-royale"];
+
 // A repo without a `skills` folder has no skills yet.
 const names = existsSync(skillsDir)
   ? readdirSync(skillsDir, { withFileTypes: true })
@@ -63,9 +66,9 @@ const backtickedSkills = (text) =>
 
 const checkNamedSkills = (label, text) => {
   for (const other of namedSkills(text)) {
-    if (!names.includes(other)) {
+    if (!names.includes(other) && !externalSkills.includes(other)) {
       errors.push(
-        `${label}: names \`${other}\`, which is not a skill. Fix the name, or add it to notSkills in scripts/check-skills.mjs if it isn't meant as one`,
+        `${label}: names \`${other}\`, which is not a skill. Fix the name, or add it in scripts/check-skills.mjs: to externalSkills if it comes from another repo, to notSkills if it isn't a skill`,
       );
     }
   }

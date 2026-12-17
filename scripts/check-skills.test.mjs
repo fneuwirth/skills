@@ -184,6 +184,11 @@ passes("no skill uses section while no skill names another", (copy) => {
   )(copy);
 });
 
+passes(
+  "a skill from another repo that is listed in externalSkills",
+  append("skills/ship-it/SKILL.md", "Offer the `grill-me-royale` skill first.\n"),
+);
+
 fails(
   "a name that is not the folder name",
   edit("skills/ship-it/SKILL.md", "name: ship-it", "name: ship-its"),
@@ -250,7 +255,7 @@ fails(
 fails(
   "a hyphenated name that is not in notSkills",
   append("skills/ask-first/SKILL.md", "Use `aria-label` on icon buttons.\n"),
-  /add it to notSkills/,
+  /to notSkills if it isn't a skill/,
 );
 
 fails(
